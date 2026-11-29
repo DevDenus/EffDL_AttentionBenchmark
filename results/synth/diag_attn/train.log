@@ -1,0 +1,8 @@
+[2026-11-29 14:46:51] (1/4) start mqar__params__mqa__lr1e-4 lr=0.0001
+[2026-11-29 14:52:17] done mqar__params__mqa__lr1e-4 (325 s)
+[2026-11-29 14:52:17] (2/4) start mqar__params__attn_h16d16_kv1__lr1e-4 lr=0.0001
+[2026-11-29 14:57:40] done mqar__params__attn_h16d16_kv1__lr1e-4 (323 s)
+[2026-11-29 14:57:40] (3/4) start mqar__params__nsa_d32__lr1e-4 lr=0.0001
+[2026-11-29 15:05:39] done mqar__params__nsa_d32__lr1e-4 (479 s)
+[2026-11-29 15:05:39] (4/4) start mqar__params__mla_r128__lr1e-4 lr=0.0001
+[2026-11-29 15:11:46] done mqar__params__mla_r128__lr1e-4 (367 s)

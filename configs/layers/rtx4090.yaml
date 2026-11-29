@@ -1,0 +1,72 @@
+# Layer benchmark (bench_layers.py): one randomly initialised sequence-mixing layer [B, T, d] -> [B, T, d].
+# Name of the benchmark; output goes to project/results/layers/<name>/
+name: rtx4090_bf16
+# Seed of weights and inputs
+seed: 0
+# Activation / weight dtype: bfloat16 | float16 | float32 (no autocast: the layer runs in this dtype)
+dtype: bfloat16
+# The allocator is capped at the VRAM free at start minus this headroom (WSL2 would otherwise spill to system RAM)
+vram_headroom_gb: 0.5
+# Modes measured at every sweep point:
+#   forward - inference forward over the whole sequence, no state (torch.inference_mode)
+#   train   - forward with autograd + backward (input and weight grads), timed separately
+#   prefill - inference forward that also builds the decode state (KV cache / recurrent state)
+#   decode  - per-token generation step after a prefill of seq_len tokens (prefill itself not timed)
+modes: [forward, train, prefill, decode]
+timing:
+  # Warmup: at least this many iterations and warmup_seconds of wall time (autotune / compile, GPU clocks)
+  warmup: 3
+  warmup_seconds: 0.3
+  # Max timed iterations per point (decode: timed steps)
+  iters: 20
+  # Min timed iterations (always run)
+  min_iters: 3
+  # Iterations are reduced so that a point takes about this many seconds
+  max_seconds_per_point: 6
+  # Decode: caches are preallocated for this many generated tokens (warmup + timed steps)
+  decode_max_steps: 256
+  # A single iteration slower than this marks the point "slow": larger seq_len / batch_size of that mode are skipped
+  too_slow_seconds: 20
+# Base point; d_model = heads * head_dim unless d_model is set explicitly
+base: {batch_size: 1, seq_len: 8192, heads: 16, head_dim: 64}
+# Sweeps shared by every layer: each changes one axis of the base point (plus optional fixed overrides).
+# Sweeps over seq_len / batch_size are monotonic: after OOM / slow, larger values are skipped for that mode.
+sweeps:
+  seq_len: {axis: seq_len, values: [512, 1024, 2048, 4096, 8192, 16384, 32768, 65536]}
+  batch_size: {axis: batch_size, values: [1, 4, 16, 64], fixed: {seq_len: 4096}}
+  heads: {axis: heads, values: [4, 8, 16, 32]}
+  head_dim: {axis: head_dim, values: [32, 64, 128, 256]}
+# Layers: arch (key of layerbench.base.REGISTRY or "module:Class"), variant name, implementations,
+# arch-specific params (added to the base point) and arch-specific sweeps.
+layers:
+  - {arch: full_attn, variant: mha, impls: [eager, sdpa, fa2], params: {kv_heads: null}}
+  - {arch: full_attn, variant: gqa4, impls: [eager, sdpa, fa2], params: {kv_heads: 4}}
+  - {arch: full_attn, variant: mqa, impls: [eager, sdpa, fa2], params: {kv_heads: 1}}
+  - arch: swa
+    impls: [eager, sdpa, flex, fa2]
+    params: {window: 1024, kv_heads: null}
+    sweeps: {window: {axis: window, values: [256, 1024, 4096]}}
+  - arch: mla
+    impls: [eager, sdpa, fa2]
+    # kv_rank + rope_dim = latent cache per token (KV compression vs MHA: 2*heads*head_dim / (kv_rank + rope_dim))
+    params: {kv_rank: 224, rope_dim: 32}
+    sweeps: {kv_rank: {axis: kv_rank, values: [96, 224, 480]}}
+  - arch: nsa
+    impls: [torch, fla]
+    # kv_heads: null -> heads // 16 (fla kernels need a GQA group of 16); window = sliding-window branch
+    params: {block_size: 64, block_counts: 16, window: 512, kv_heads: null}
+    sweeps: {block_counts: {axis: block_counts, values: [4, 8, 16, 32]}}
+  - {arch: linear_attn, impls: [torch, fla], params: {feature_map: elu}}
+  - {arch: gla, impls: [torch, fla], params: {expand_k: 1.0}}
+  - {arch: gated_deltanet, impls: [torch, fla]}
+  - {arch: kda, impls: [torch, fla]}
+  - arch: mamba2
+    impls: [torch, fla]
+    # SSM head dim = head_dim, SSM heads = expand * d_model / head_dim
+    params: {state_size: 128, expand: 2}
+    sweeps: {state_size: {axis: state_size, values: [16, 64, 128, 256]}}
+  # Nonlinear RNNs (fused CUDA kernels): hidden = heads * head_dim, + o_proj like attention.
+  # FlashRNN: multihead LSTM, block-diagonal recurrence per head (JIT-compiled per hidden / batch / heads / dtype).
+  # ParaRNN: diagonal multihead GRU, block-diagonal input projection (needs d_model == heads * head_dim).
+  - {arch: flashrnn, impls: [torch, flashrnn]}
+  - {arch: pararnn, impls: [torch, pararnn]}

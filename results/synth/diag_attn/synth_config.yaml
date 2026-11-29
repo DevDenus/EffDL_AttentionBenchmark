@@ -1,0 +1,164 @@
+name: diag_attn
+seed: 0
+tasks:
+  mqar:
+    vocab: 1024
+    seq_len: 256
+    num_kv_pairs: 16
+    num_queries: 16
+    eval_lens:
+    - 256
+    - 512
+    - 1024
+    - 2048
+  selective_copy:
+    vocab_data: 16
+    seq_len: 256
+    num_tokens: 16
+    eval_lens:
+    - 256
+    - 512
+    - 1024
+    - 2048
+model:
+  n_layers: 2
+  mlp_ratio: 2
+  init: gpt
+train:
+  steps: 30000
+  batch_size: 64
+  lr: 0.001
+  lr_grid:
+  - 0.0001
+  weight_decay: 0.1
+  schedule: wsd
+  warmup_steps: 200
+  decay_frac: 0.15
+  early_stop:
+    acc: 0.99
+    patience: 2
+  diverge_margin: 1.0
+  grad_clip: 1.0
+  bf16: true
+  eval_every: 500
+  eval_batches: 8
+  thresholds:
+  - 0.5
+  - 0.9
+  - 0.99
+archs:
+  full_attn:
+    layer: full_attn
+    impl: fa2
+    params:
+      kv_heads: null
+  full_attn_gqa:
+    layer: full_attn
+    impl: fa2
+    params:
+      kv_heads: 2
+    lr_from: full_attn
+  full_attn_mqa:
+    layer: full_attn
+    impl: fa2
+    params:
+      kv_heads: 1
+    lr_from: full_attn
+  swa:
+    layer: swa
+    impl: fa2
+    params:
+      window: 64
+      kv_heads: null
+  mla:
+    layer: mla
+    impl: fa2
+    params:
+      kv_rank: 48
+      rope_dim: 16
+  nsa:
+    layer: nsa
+    impl: fla
+    params:
+      heads: 16
+      head_dim: 16
+      kv_heads: 1
+      block_size: 16
+      block_counts: 4
+      window: 32
+  linear_attn:
+    layer: linear_attn
+    impl: fla
+    params: {}
+  gla:
+    layer: gla
+    impl: fla
+    params:
+      expand_k: 1.0
+  gla_conv:
+    layer: gla
+    impl: fla
+    params:
+      expand_k: 1.0
+      short_conv: true
+    lr_from: gla
+  mamba2:
+    layer: mamba2
+    impl: fla
+    params:
+      state_size: 64
+      expand: 2
+  mqa:
+    layer: full_attn
+    impl: fa2
+    params:
+      kv_heads: 1
+  attn_h16d16_kv1:
+    layer: full_attn
+    impl: fa2
+    params:
+      heads: 16
+      head_dim: 16
+      kv_heads: 1
+  nsa_d32:
+    layer: nsa
+    impl: fla
+    params:
+      heads: 16
+      head_dim: 32
+      kv_heads: 1
+      block_size: 16
+      block_counts: 4
+      window: 32
+  mla_r128:
+    layer: mla
+    impl: fa2
+    params:
+      kv_rank: 128
+      rope_dim: 32
+sweep:
+  task: mqar
+  archs:
+  - mqa
+  - attn_h16d16_kv1
+  - nsa_d32
+  - mla_r128
+final: {}
+params_regime:
+  ref_d_model: 128
+  head_dim: 32
+  d_candidates:
+  - 64
+  - 96
+  - 128
+  - 160
+  - 192
+  - 224
+  - 256
+  target_params: null
+state_regime:
+  d_model: 128
+  budgets:
+  - 4096
+  - 8192
+  - 16384

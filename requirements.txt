@@ -1,0 +1,18 @@
+# Versions used for the results in results/ (RTX 4090, CUDA 13.0, WSL2).
+# torch: install the CUDA 13.0 build from the PyTorch index.
+torch==2.14.1
+triton==3.8.0
+flash-linear-attention==0.6.0
+fla-core==0.6.0
+flashrnn==1.0.8
+pararnn==0.1.0
+einops==0.8.2
+numpy==2.5.3
+pandas==3.0.6
+matplotlib==3.11.2
+PyYAML==6.0.3
+ninja==1.13.2
+# Built from source for sm89 (see README, "Запуск"):
+# flash-attn==2.8.3.post2
+# mamba-ssm==2.3.2.post1
+# causal-conv1d==1.7.0

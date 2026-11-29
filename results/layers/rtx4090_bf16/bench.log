@@ -1,0 +1,64 @@
+[2026-11-29 06:04:12] (1/28) start full_attn-mha__eager
+[2026-11-29 06:05:23] done full_attn-mha__eager (71 s)
+[2026-11-29 06:05:23] (2/28) start full_attn-mha__sdpa
+[2026-11-29 06:06:15] done full_attn-mha__sdpa (52 s)
+[2026-11-29 06:06:15] (3/28) start full_attn-mha__fa2
+[2026-11-29 06:07:10] done full_attn-mha__fa2 (56 s)
+[2026-11-29 06:07:10] (4/28) start full_attn-gqa4__eager
+[2026-11-29 06:08:19] done full_attn-gqa4__eager (69 s)
+[2026-11-29 06:08:19] (5/28) start full_attn-gqa4__sdpa
+[2026-11-29 06:09:09] done full_attn-gqa4__sdpa (50 s)
+[2026-11-29 06:09:09] (6/28) start full_attn-gqa4__fa2
+[2026-11-29 06:10:02] done full_attn-gqa4__fa2 (53 s)
+[2026-11-29 06:10:02] (7/28) start full_attn-mqa__eager
+[2026-11-29 06:11:11] done full_attn-mqa__eager (70 s)
+[2026-11-29 06:11:11] (8/28) start full_attn-mqa__sdpa
+[2026-11-29 06:11:59] done full_attn-mqa__sdpa (48 s)
+[2026-11-29 06:11:59] (9/28) start full_attn-mqa__fa2
+[2026-11-29 06:12:52] done full_attn-mqa__fa2 (53 s)
+[2026-11-29 06:12:52] (10/28) start swa__eager
+[2026-11-29 06:14:19] done swa__eager (87 s)
+[2026-11-29 06:14:19] (11/28) start swa__sdpa
+[2026-11-29 06:15:28] done swa__sdpa (69 s)
+[2026-11-29 06:15:28] (12/28) start swa__flex
+[2026-11-29 06:16:29] done swa__flex (61 s)
+[2026-11-29 06:16:29] (13/28) start swa__fa2
+[2026-11-29 06:17:20] done swa__fa2 (52 s)
+[2026-11-29 06:17:20] (14/28) start mla__eager
+[2026-11-29 06:18:46] done mla__eager (86 s)
+[2026-11-29 06:18:46] (15/28) start mla__sdpa
+[2026-11-29 06:20:00] done mla__sdpa (74 s)
+[2026-11-29 06:20:00] (16/28) start mla__fa2
+[2026-11-29 06:21:03] done mla__fa2 (63 s)
+[2026-11-29 06:21:03] (17/28) start nsa__torch
+[2026-11-29 06:46:02] done nsa__torch (1498 s)
+[2026-11-29 06:46:02] (18/28) start nsa__fla
+[2026-11-29 06:47:43] done nsa__fla (102 s)
+[2026-11-29 06:47:43] (19/28) start linear_attn__torch
+[2026-11-29 06:48:38] done linear_attn__torch (55 s)
+[2026-11-29 06:48:38] (20/28) start linear_attn__fla
+[2026-11-29 06:49:27] done linear_attn__fla (49 s)
+[2026-11-29 06:49:27] (21/28) start gla__torch
+[2026-11-29 07:04:27] done gla__torch (900 s)
+[2026-11-29 07:04:27] (22/28) start gla__fla
+[2026-11-29 07:05:22] done gla__fla (55 s)
+[2026-11-29 07:05:22] (23/28) start gated_deltanet__torch
+[2026-11-29 07:09:37] done gated_deltanet__torch (255 s)
+[2026-11-29 07:09:37] (24/28) start gated_deltanet__fla
+[2026-11-29 07:10:34] done gated_deltanet__fla (57 s)
+[2026-11-29 07:10:34] (25/28) start kda__torch
+[2026-11-29 07:28:35] done kda__torch (1081 s)
+[2026-11-29 07:28:35] (26/28) start kda__fla
+[2026-11-29 07:29:35] done kda__fla (61 s)
+[2026-11-29 07:29:35] (27/28) start mamba2__torch
+[2026-11-29 07:30:37] done mamba2__torch (62 s)
+[2026-11-29 07:30:37] (28/28) start mamba2__fla
+[2026-11-29 07:32:46] done mamba2__fla (128 s)
+[2026-11-29 18:33:09] (1/4) start flashrnn__torch
+[2026-11-29 18:54:25] done flashrnn__torch (1276 s)
+[2026-11-29 18:54:25] (2/4) start flashrnn__flashrnn
+[2026-11-29 19:00:43] done flashrnn__flashrnn (378 s)
+[2026-11-29 19:00:43] (3/4) start pararnn__torch
+[2026-11-29 19:21:35] done pararnn__torch (1251 s)
+[2026-11-29 19:21:35] (4/4) start pararnn__pararnn
+[2026-11-29 19:22:14] done pararnn__pararnn (40 s)

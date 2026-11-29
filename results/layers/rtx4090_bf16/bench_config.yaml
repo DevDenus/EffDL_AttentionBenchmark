@@ -1,0 +1,177 @@
+name: rtx4090_bf16
+seed: 0
+dtype: bfloat16
+vram_headroom_gb: 0.5
+modes:
+- forward
+- train
+- prefill
+- decode
+timing:
+  warmup: 3
+  warmup_seconds: 0.3
+  iters: 20
+  min_iters: 3
+  max_seconds_per_point: 6
+  decode_max_steps: 256
+  too_slow_seconds: 20
+base:
+  batch_size: 1
+  seq_len: 8192
+  heads: 16
+  head_dim: 64
+sweeps:
+  seq_len:
+    axis: seq_len
+    values:
+    - 512
+    - 1024
+    - 2048
+    - 4096
+    - 8192
+    - 16384
+    - 32768
+    - 65536
+  batch_size:
+    axis: batch_size
+    values:
+    - 1
+    - 4
+    - 16
+    - 64
+    fixed:
+      seq_len: 4096
+  heads:
+    axis: heads
+    values:
+    - 4
+    - 8
+    - 16
+    - 32
+  head_dim:
+    axis: head_dim
+    values:
+    - 32
+    - 64
+    - 128
+    - 256
+layers:
+- arch: full_attn
+  variant: mha
+  impls:
+  - eager
+  - sdpa
+  - fa2
+  params:
+    kv_heads: null
+- arch: full_attn
+  variant: gqa4
+  impls:
+  - eager
+  - sdpa
+  - fa2
+  params:
+    kv_heads: 4
+- arch: full_attn
+  variant: mqa
+  impls:
+  - eager
+  - sdpa
+  - fa2
+  params:
+    kv_heads: 1
+- arch: swa
+  impls:
+  - eager
+  - sdpa
+  - flex
+  - fa2
+  params:
+    window: 1024
+    kv_heads: null
+  sweeps:
+    window:
+      axis: window
+      values:
+      - 256
+      - 1024
+      - 4096
+- arch: mla
+  impls:
+  - eager
+  - sdpa
+  - fa2
+  params:
+    kv_rank: 224
+    rope_dim: 32
+  sweeps:
+    kv_rank:
+      axis: kv_rank
+      values:
+      - 96
+      - 224
+      - 480
+- arch: nsa
+  impls:
+  - torch
+  - fla
+  params:
+    block_size: 64
+    block_counts: 16
+    window: 512
+    kv_heads: null
+  sweeps:
+    block_counts:
+      axis: block_counts
+      values:
+      - 4
+      - 8
+      - 16
+      - 32
+- arch: linear_attn
+  impls:
+  - torch
+  - fla
+  params:
+    feature_map: elu
+- arch: gla
+  impls:
+  - torch
+  - fla
+  params:
+    expand_k: 1.0
+- arch: gated_deltanet
+  impls:
+  - torch
+  - fla
+- arch: kda
+  impls:
+  - torch
+  - fla
+- arch: mamba2
+  impls:
+  - torch
+  - fla
+  params:
+    state_size: 128
+    expand: 2
+  sweeps:
+    state_size:
+      axis: state_size
+      values:
+      - 16
+      - 64
+      - 128
+      - 256
+- arch: flashrnn
+  impls:
+  - torch
+  - flashrnn
+- arch: pararnn
+  impls:
+  - torch
+  - pararnn
+cli:
+  overrides: []
+  only: flashrnn,pararnn
+  impls: null

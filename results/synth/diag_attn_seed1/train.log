@@ -1,0 +1,4 @@
+[2026-11-29 15:11:50] (1/2) start mqar__params__full_attn__lr1e-4 lr=0.0001
+[2026-11-29 15:17:14] done mqar__params__full_attn__lr1e-4 (324 s)
+[2026-11-29 15:17:14] (2/2) start mqar__params__mla__lr1e-4 lr=0.0001
+[2026-11-29 15:23:31] done mqar__params__mla__lr1e-4 (377 s)
