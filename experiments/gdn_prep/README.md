@@ -31,6 +31,8 @@ python -m experiments.gdn_prep.compile_sm89 --output /tmp/gdn-build \
 
 В Linux arm64 без CUDA-устройства проверены FP64-эталон и FP32-интерпретатор Triton. Для обоих размеров головы получены BF16-бинарники `sm_89` с Triton 3.8.0 и `ptxas` 12.9.
 
+[Отчёт компилятора, PTX, CUBIN и логи ptxas](../../results/gdn_prep/sm89-local).
+
 | Ядро | Регистров на поток | Shared memory на блок | Spill loads / stores |
 |---|---:|---:|---:|
 | FLA L2Norm, D=32 | 36 | 64 Б | 0 / 0 Б |

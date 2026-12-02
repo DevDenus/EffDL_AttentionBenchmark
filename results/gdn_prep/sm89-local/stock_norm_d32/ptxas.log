@@ -1,0 +1,7 @@
+ptxas info    : 28 bytes gmem, 16 bytes cmem[4]
+ptxas info    : Compiling entry function 'l2norm_fwd_kernel' for 'sm_89'
+ptxas info    : Function properties for l2norm_fwd_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 1 barriers, 400 bytes cmem[0]
+ptxas info    : Compile time = 3.770 ms
+

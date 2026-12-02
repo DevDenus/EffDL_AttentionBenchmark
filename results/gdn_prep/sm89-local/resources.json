@@ -1,0 +1,151 @@
+{
+  "builds": {
+    "stock_gate": {
+      "kernel": "fused_beta_sigmoid_fwd_kernel",
+      "target": "sm_89",
+      "triton": "3.8.0",
+      "constants": {
+        "BLOCK_SIZE": 2048
+      },
+      "signature": {
+        "x": "*bf16",
+        "y": "*fp32",
+        "scale": "fp32",
+        "n_elements": "i32",
+        "BLOCK_SIZE": "constexpr"
+      },
+      "num_warps": 8,
+      "shared_bytes": 0,
+      "registers_per_thread": 31,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "cubin_bytes": 14248,
+      "cubin_sha256": "05f1fbb422a53a7099bad82c7fb7b142ce2b00ff55e93b5f0af1ceeaac5b316b"
+    },
+    "fused_d32": {
+      "kernel": "fused_qk_beta_kernel",
+      "target": "sm_89",
+      "triton": "3.8.0",
+      "constants": {
+        "D": 32,
+        "BLOCK_D": 32,
+        "BLOCK_ROWS": 16,
+        "BETA_SCALE": 1.0
+      },
+      "signature": {
+        "Q": "*bf16",
+        "K": "*bf16",
+        "BETA_RAW": "*bf16",
+        "Q_OUT": "*bf16",
+        "K_OUT": "*bf16",
+        "BETA_OUT": "*fp32",
+        "Q_RSTD": "*fp32",
+        "K_RSTD": "*fp32",
+        "N_ROWS": "i32",
+        "D": "constexpr",
+        "BLOCK_D": "constexpr",
+        "BLOCK_ROWS": "constexpr",
+        "BETA_SCALE": "constexpr"
+      },
+      "num_warps": 4,
+      "shared_bytes": 64,
+      "registers_per_thread": 39,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "cubin_bytes": 24960,
+      "cubin_sha256": "40ac86ac692c275660260b4061c6b0e95134b91fd4c73fb7f8e4fc02dcec5468"
+    },
+    "stock_norm_d32": {
+      "kernel": "l2norm_fwd_kernel",
+      "target": "sm_89",
+      "triton": "3.8.0",
+      "constants": {
+        "D": 32,
+        "BD": 32,
+        "NB": 1,
+        "BT": 16
+      },
+      "signature": {
+        "x": "*bf16",
+        "y": "*bf16",
+        "rstd": "*fp32",
+        "eps": "fp32",
+        "T": "i32",
+        "D": "constexpr",
+        "BD": "constexpr",
+        "NB": "constexpr",
+        "BT": "constexpr"
+      },
+      "num_warps": 4,
+      "shared_bytes": 64,
+      "registers_per_thread": 36,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "cubin_bytes": 15232,
+      "cubin_sha256": "07eea990bc8380eb87abd64461b6256cda3991c2b435b33904fec49f7ca529cc"
+    },
+    "fused_d64": {
+      "kernel": "fused_qk_beta_kernel",
+      "target": "sm_89",
+      "triton": "3.8.0",
+      "constants": {
+        "D": 64,
+        "BLOCK_D": 64,
+        "BLOCK_ROWS": 16,
+        "BETA_SCALE": 1.0
+      },
+      "signature": {
+        "Q": "*bf16",
+        "K": "*bf16",
+        "BETA_RAW": "*bf16",
+        "Q_OUT": "*bf16",
+        "K_OUT": "*bf16",
+        "BETA_OUT": "*fp32",
+        "Q_RSTD": "*fp32",
+        "K_RSTD": "*fp32",
+        "N_ROWS": "i32",
+        "D": "constexpr",
+        "BLOCK_D": "constexpr",
+        "BLOCK_ROWS": "constexpr",
+        "BETA_SCALE": "constexpr"
+      },
+      "num_warps": 4,
+      "shared_bytes": 128,
+      "registers_per_thread": 64,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "cubin_bytes": 44800,
+      "cubin_sha256": "2a83a59c19a49134b680b554df350e85197dfe9ddce5e18516dcf844db2c10c2"
+    },
+    "stock_norm_d64": {
+      "kernel": "l2norm_fwd_kernel",
+      "target": "sm_89",
+      "triton": "3.8.0",
+      "constants": {
+        "D": 64,
+        "BD": 64,
+        "NB": 1,
+        "BT": 16
+      },
+      "signature": {
+        "x": "*bf16",
+        "y": "*bf16",
+        "rstd": "*fp32",
+        "eps": "fp32",
+        "T": "i32",
+        "D": "constexpr",
+        "BD": "constexpr",
+        "NB": "constexpr",
+        "BT": "constexpr"
+      },
+      "num_warps": 4,
+      "shared_bytes": 128,
+      "registers_per_thread": 56,
+      "spill_store_bytes": 0,
+      "spill_load_bytes": 0,
+      "cubin_bytes": 26240,
+      "cubin_sha256": "91f701fccec37e0f47fe56871c518105a376515b22ab734ede5840ab57e3897a"
+    }
+  },
+  "reference_wheel_sha256": "b0708b70e0b119cd58a0a5146ea56cb175cef6ed969d8ac60267e3e077ce3ebd"
+}
