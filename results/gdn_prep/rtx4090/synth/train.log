@@ -1,0 +1,5 @@
+[2026-12-03 14:40:33] (1/1) start mqar__params__gated_deltanet__lr1e-4 lr=0.0001
+[2026-12-03 14:45:03] done mqar__params__gated_deltanet__lr1e-4 (270 s)
+[2026-12-03 14:45:03] best lr: {'gated_deltanet': 0.0001}
+[2026-12-03 14:45:03] (1/1) start selective_copy__params__gated_deltanet lr=0.0001
+[2026-12-03 14:48:20] done selective_copy__params__gated_deltanet (198 s)

@@ -1,0 +1,1035 @@
+{
+ "points": [
+  {
+   "shape": [
+    1,
+    4096,
+    16,
+    64
+   ],
+   "mode": "forward",
+   "q_tensor_mib": 8.0,
+   "fla": {
+    "peak_delta_mib": 113.2734375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 96.7734375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 96.7734375
+   }
+  },
+  {
+   "shape": [
+    1,
+    4096,
+    16,
+    64
+   ],
+   "mode": "prefill",
+   "q_tensor_mib": 8.0,
+   "fla": {
+    "peak_delta_mib": 89.5234375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 89.0234375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 89.0234375
+   }
+  },
+  {
+   "shape": [
+    1,
+    4096,
+    16,
+    64
+   ],
+   "mode": "train",
+   "q_tensor_mib": 8.0,
+   "fla": {
+    "peak_delta_mib": 182.02392578125,
+    "retained_mib": 89.5234375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 182.02392578125,
+    "retained_mib": 89.5234375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 182.02392578125,
+    "retained_mib": 89.5234375
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    16,
+    64
+   ],
+   "mode": "forward",
+   "q_tensor_mib": 32.0,
+   "fla": {
+    "peak_delta_mib": 453.0234375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 387.0234375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 387.0234375
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    16,
+    64
+   ],
+   "mode": "prefill",
+   "q_tensor_mib": 32.0,
+   "fla": {
+    "peak_delta_mib": 357.2734375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 355.2734375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 355.2734375
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    16,
+    64
+   ],
+   "mode": "train",
+   "q_tensor_mib": 32.0,
+   "fla": {
+    "peak_delta_mib": 716.02392578125,
+    "retained_mib": 358.0234375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 716.02392578125,
+    "retained_mib": 358.0234375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 716.02392578125,
+    "retained_mib": 358.0234375
+   }
+  },
+  {
+   "shape": [
+    4,
+    8192,
+    16,
+    64
+   ],
+   "mode": "forward",
+   "q_tensor_mib": 64.0,
+   "fla": {
+    "peak_delta_mib": 906.0234375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 774.0234375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 774.0234375
+   }
+  },
+  {
+   "shape": [
+    4,
+    8192,
+    16,
+    64
+   ],
+   "mode": "prefill",
+   "q_tensor_mib": 64.0,
+   "fla": {
+    "peak_delta_mib": 715.09375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 711.09375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 711.09375
+   }
+  },
+  {
+   "shape": [
+    4,
+    8192,
+    16,
+    64
+   ],
+   "mode": "train",
+   "q_tensor_mib": 64.0,
+   "fla": {
+    "peak_delta_mib": 1428.02392578125,
+    "retained_mib": 716.0234375
+   },
+   "fused_prep": {
+    "peak_delta_mib": 1428.02392578125,
+    "retained_mib": 716.0234375
+   },
+   "fused_strided": {
+    "peak_delta_mib": 1428.02392578125,
+    "retained_mib": 716.0234375
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    16,
+    128
+   ],
+   "mode": "forward",
+   "q_tensor_mib": 64.0,
+   "fla": {
+    "peak_delta_mib": 933.046875
+   },
+   "fused_prep": {
+    "peak_delta_mib": 803.046875
+   },
+   "fused_strided": {
+    "peak_delta_mib": 803.046875
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    16,
+    128
+   ],
+   "mode": "prefill",
+   "q_tensor_mib": 64.0,
+   "fla": {
+    "peak_delta_mib": 742.046875
+   },
+   "fused_prep": {
+    "peak_delta_mib": 740.046875
+   },
+   "fused_strided": {
+    "peak_delta_mib": 740.046875
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    16,
+    128
+   ],
+   "mode": "train",
+   "q_tensor_mib": 64.0,
+   "fla": {
+    "peak_delta_mib": 1528.04736328125,
+    "retained_mib": 678.046875
+   },
+   "fused_prep": {
+    "peak_delta_mib": 1528.04736328125,
+    "retained_mib": 678.046875
+   },
+   "fused_strided": {
+    "peak_delta_mib": 1528.04736328125,
+    "retained_mib": 678.046875
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    4,
+    32
+   ],
+   "mode": "forward",
+   "q_tensor_mib": 4.0,
+   "fla": {
+    "peak_delta_mib": 59.2529296875
+   },
+   "fused_prep": {
+    "peak_delta_mib": 50.7529296875
+   },
+   "fused_strided": {
+    "peak_delta_mib": 50.7529296875
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    4,
+    32
+   ],
+   "mode": "prefill",
+   "q_tensor_mib": 4.0,
+   "fla": {
+    "peak_delta_mib": 47.2685546875
+   },
+   "fused_prep": {
+    "peak_delta_mib": 46.7685546875
+   },
+   "fused_strided": {
+    "peak_delta_mib": 46.7685546875
+   }
+  },
+  {
+   "shape": [
+    1,
+    16384,
+    4,
+    32
+   ],
+   "mode": "train",
+   "q_tensor_mib": 4.0,
+   "fla": {
+    "peak_delta_mib": 90.06591796875,
+    "retained_mib": 49.5029296875
+   },
+   "fused_prep": {
+    "peak_delta_mib": 90.06591796875,
+    "retained_mib": 49.5029296875
+   },
+   "fused_strided": {
+    "peak_delta_mib": 90.06591796875,
+    "retained_mib": 49.5029296875
+   }
+  }
+ ],
+ "explain": {
+  "fla/forward": {
+   "peak_of_call_mib": 113.2734375,
+   "alive_at_peak": [
+    {
+     "mib": 24.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/l2norm.py:117 l2norm_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/l2norm.py:117 l2norm_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:565 chunk_fwd_o"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/modules/norm/l2norm.py:128 l2norm_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/modules/norm/l2norm.py:128 l2norm_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/gate.py:59 fused_beta_sigmoid_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    }
+   ]
+  },
+  "fla/prefill": {
+   "peak_of_call_mib": 89.5234375,
+   "alive_at_peak": [
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/l2norm.py:117 l2norm_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/l2norm.py:117 l2norm_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:565 chunk_fwd_o"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/modules/norm/l2norm.py:128 l2norm_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/modules/norm/l2norm.py:128 l2norm_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/gate.py:59 fused_beta_sigmoid_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/chunk_delta_h.py:720 chunk_gated_delta_rule_fwd_h"
+    }
+   ]
+  },
+  "fla/train": {
+   "peak_of_call_mib": 182.0235595703125,
+   "alive_at_peak": [
+    {
+     "mib": 24.0,
+     "source": "fla/layers/gated_deltanet.py:248 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/l2norm.py:117 l2norm_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/l2norm.py:117 l2norm_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/layers/gated_deltanet.py:354 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/memory_profile.py:42 call"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/fused_norm_gate.py:554 layer_norm_gated_bwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "?"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:792 chunk_gated_delta_rule_bwd_dhu"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:796 chunk_gated_delta_rule_bwd_dhu"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:753 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:754 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:756 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:318 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:319 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 2.0,
+     "source": "?"
+    },
+    {
+     "mib": 2.0,
+     "source": "?"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/modules/norm/l2norm.py:128 l2norm_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/modules/norm/l2norm.py:128 l2norm_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/gate.py:59 fused_beta_sigmoid_fwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/chunk_o.py:792 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:320 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:321 prepare_wy_repr_bwd"
+    }
+   ]
+  },
+  "fused_prep/forward": {
+   "peak_of_call_mib": 96.7734375,
+   "alive_at_peak": [
+    {
+     "mib": 24.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:36 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:37 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:565 chunk_fwd_o"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:38 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    }
+   ]
+  },
+  "fused_prep/prefill": {
+   "peak_of_call_mib": 89.0234375,
+   "alive_at_peak": [
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:36 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:37 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:565 chunk_fwd_o"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:38 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/chunk_delta_h.py:720 chunk_gated_delta_rule_fwd_h"
+    }
+   ]
+  },
+  "fused_prep/train": {
+   "peak_of_call_mib": 182.0235595703125,
+   "alive_at_peak": [
+    {
+     "mib": 24.0,
+     "source": "fla/layers/gated_deltanet.py:248 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:36 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:37 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/layers/gated_deltanet.py:354 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/memory_profile.py:42 call"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/fused_norm_gate.py:554 layer_norm_gated_bwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "?"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:792 chunk_gated_delta_rule_bwd_dhu"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:796 chunk_gated_delta_rule_bwd_dhu"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:753 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:754 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:756 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:318 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:319 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 2.0,
+     "source": "?"
+    },
+    {
+     "mib": 2.0,
+     "source": "?"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:38 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:39 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:40 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/chunk_o.py:792 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:320 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:321 prepare_wy_repr_bwd"
+    }
+   ]
+  },
+  "fused_strided/forward": {
+   "peak_of_call_mib": 96.7734375,
+   "alive_at_peak": [
+    {
+     "mib": 24.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:141 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:142 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:565 chunk_fwd_o"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:143 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    }
+   ]
+  },
+  "fused_strided/prefill": {
+   "peak_of_call_mib": 89.0234375,
+   "alive_at_peak": [
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/causal_conv1d/ops.py:634 causal_conv1d_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:141 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:142 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:565 chunk_fwd_o"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:143 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/chunk_delta_h.py:720 chunk_gated_delta_rule_fwd_h"
+    }
+   ]
+  },
+  "fused_strided/train": {
+   "peak_of_call_mib": 182.0235595703125,
+   "alive_at_peak": [
+    {
+     "mib": 24.0,
+     "source": "fla/layers/gated_deltanet.py:248 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:141 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/kernel.py:142 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/utils/decorators.py:93 _contiguous_if_needed"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/chunk_fwd.py:385 chunk_gated_delta_rule_fwd_intra"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/layers/gated_deltanet.py:354 forward"
+    },
+    {
+     "mib": 8.0,
+     "source": "experiments/gdn_prep/memory_profile.py:42 call"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/modules/norm/fused_norm_gate.py:554 layer_norm_gated_bwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "?"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:273 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:274 recompute_w_u_fwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:719 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:725 chunk_gated_delta_rule_fwd_h"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:792 chunk_gated_delta_rule_bwd_dhu"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_delta_h.py:796 chunk_gated_delta_rule_bwd_dhu"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:753 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:754 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/common/chunk_o.py:756 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:318 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 8.0,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:319 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 2.0,
+     "source": "?"
+    },
+    {
+     "mib": 2.0,
+     "source": "?"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:143 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:144 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "experiments/gdn_prep/kernel.py:145 forward"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/gate.py:183 gdn_gate_chunk_cumsum"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/common/chunk_o.py:792 chunk_bwd_dqkwg"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:320 prepare_wy_repr_bwd"
+    },
+    {
+     "mib": 0.25,
+     "source": "fla/ops/gated_delta_rule/wy_fast.py:321 prepare_wy_repr_bwd"
+    }
+   ]
+  }
+ }
+}

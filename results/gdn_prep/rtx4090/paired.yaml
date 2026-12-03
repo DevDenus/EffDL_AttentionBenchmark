@@ -1,0 +1,15 @@
+# Extended A/B grid for paired_speed: the stock bench.yaml points plus short sequences (launch-bound regime)
+# and the D=32 kernel variant at the synthetic-model shape (4 heads x 32).
+name: gdn_prep_paired_ext
+seed: 0
+dtype: bfloat16
+vram_headroom_gb: 0.5
+base: {batch_size: 1, seq_len: 8192, heads: 16, head_dim: 64}
+sweeps:
+  seq_len: {axis: seq_len, values: [1024, 2048, 4096, 8192, 16384]}
+  batch_size: {axis: batch_size, values: [1, 4], fixed: {seq_len: 8192}}
+  d32: {axis: seq_len, values: [1024, 4096, 16384], fixed: {heads: 4, head_dim: 32}}
+layers:
+  - name: gated_deltanet
+    arch: experiments.gdn_prep.adapter:GatedDeltaNetPrepAdapter
+    impls: [fla, fused_prep]

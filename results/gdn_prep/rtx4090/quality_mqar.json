@@ -1,0 +1,115 @@
+{
+ "task": "mqar",
+ "impl": "fused_prep",
+ "checkpoint": "results/gdn_prep/rtx4090/synth/weights/mqar__params__gated_deltanet__lr1e-4.pt",
+ "results": [
+  {
+   "length": 256,
+   "fused_vs_native_bf16": {
+    "acc_a": 0.9976806640625,
+    "acc_b": 0.9976806640625,
+    "disagree": 0,
+    "max_abs": 0.125,
+    "fail_frac": 8.928775787353516e-05,
+    "n": 8192
+   },
+   "native_bf16_vs_fp32": {
+    "acc_a": 0.9976806640625,
+    "acc_b": 0.9976806640625,
+    "disagree": 1,
+    "max_abs": 0.22901511192321777,
+    "fail_frac": 0.03448128700256348,
+    "n": 8192
+   },
+   "fused_vs_native_fp32": {
+    "acc_a": 0.9976806640625,
+    "acc_b": 0.9976806640625,
+    "disagree": 0,
+    "max_abs": 0.0,
+    "fail_frac": 0.0,
+    "n": 8192
+   }
+  },
+  {
+   "length": 512,
+   "fused_vs_native_bf16": {
+    "acc_a": 0.996826171875,
+    "acc_b": 0.996826171875,
+    "disagree": 0,
+    "max_abs": 0.125,
+    "fail_frac": 7.772445678710938e-05,
+    "n": 8192
+   },
+   "native_bf16_vs_fp32": {
+    "acc_a": 0.9967041015625,
+    "acc_b": 0.996826171875,
+    "disagree": 1,
+    "max_abs": 0.3049287796020508,
+    "fail_frac": 0.034284353256225586,
+    "n": 8192
+   },
+   "fused_vs_native_fp32": {
+    "acc_a": 0.9967041015625,
+    "acc_b": 0.9967041015625,
+    "disagree": 0,
+    "max_abs": 0.0,
+    "fail_frac": 0.0,
+    "n": 8192
+   }
+  },
+  {
+   "length": 1024,
+   "fused_vs_native_bf16": {
+    "acc_a": 0.9971923828125,
+    "acc_b": 0.9971923828125,
+    "disagree": 0,
+    "max_abs": 0.125,
+    "fail_frac": 0.0002307891845703125,
+    "n": 8192
+   },
+   "native_bf16_vs_fp32": {
+    "acc_a": 0.9970703125,
+    "acc_b": 0.9971923828125,
+    "disagree": 1,
+    "max_abs": 0.2575187683105469,
+    "fail_frac": 0.03491771221160889,
+    "n": 8192
+   },
+   "fused_vs_native_fp32": {
+    "acc_a": 0.9970703125,
+    "acc_b": 0.9970703125,
+    "disagree": 0,
+    "max_abs": 0.0,
+    "fail_frac": 0.0,
+    "n": 8192
+   }
+  },
+  {
+   "length": 2048,
+   "fused_vs_native_bf16": {
+    "acc_a": 0.997314453125,
+    "acc_b": 0.997314453125,
+    "disagree": 0,
+    "max_abs": 0.125,
+    "fail_frac": 0.0003273487091064453,
+    "n": 8192
+   },
+   "native_bf16_vs_fp32": {
+    "acc_a": 0.9974365234375,
+    "acc_b": 0.997314453125,
+    "disagree": 1,
+    "max_abs": 0.35671424865722656,
+    "fail_frac": 0.03561115264892578,
+    "n": 8192
+   },
+   "fused_vs_native_fp32": {
+    "acc_a": 0.9974365234375,
+    "acc_b": 0.9974365234375,
+    "disagree": 0,
+    "max_abs": 0.007000923156738281,
+    "fail_frac": 0.0,
+    "n": 8192
+   }
+  }
+ ]
+}
