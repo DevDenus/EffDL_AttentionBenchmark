@@ -7,7 +7,9 @@ from layerbench.base import Unsupported
 from layerbench.fla_layers import FLAAdapter, GatedDeltaNetAdapter
 
 
-_fused_preparation = ContextVar("gdn_fused_preparation", default=False)
+# None: stock FLA; "contiguous": fused_qk_beta on contiguous copies; "strided": fused_qk_beta_strided in place.
+_fused_preparation = ContextVar("gdn_fused_preparation", default=None)
+_MODES = {"fused_prep": "contiguous", "fused_strided": "strided"}
 ADAPTER = "experiments.gdn_prep.adapter:GatedDeltaNetPrepAdapter"
 
 
@@ -20,13 +22,17 @@ def _install_dispatch():
 
     @wraps(native_chunk)
     def chunk(q, k, v, g, beta, **kwargs):
-        if _fused_preparation.get():
-            from .kernel import fused_qk_beta
+        mode = _fused_preparation.get()
+        if mode:
+            from . import kernel
 
             if not (kwargs.get("use_qk_l2norm_in_kernel") and kwargs.get("use_beta_sigmoid_in_kernel")):
-                raise Unsupported("fused_prep expects the stock Gated DeltaNet Q/K and beta preparation")
+                raise Unsupported("the fused preparation expects the stock Gated DeltaNet Q/K and beta preparation")
             scale = 2.0 if kwargs.get("allow_neg_eigval") else 1.0
-            q, k, beta = fused_qk_beta(q.contiguous(), k.contiguous(), beta.contiguous(), beta_scale=scale)
+            if mode == "strided":
+                q, k, beta = kernel.fused_qk_beta_strided(q, k, beta, beta_scale=scale)
+            else:
+                q, k, beta = kernel.fused_qk_beta(q.contiguous(), k.contiguous(), beta.contiguous(), beta_scale=scale)
             # FLA expects already-normalized inputs when both of these flags are off.
             kwargs["use_qk_l2norm_in_kernel"] = False
             kwargs["use_beta_sigmoid_in_kernel"] = False
@@ -38,24 +44,24 @@ def _install_dispatch():
 
 
 class GatedDeltaNetPrepAdapter(GatedDeltaNetAdapter):
-    IMPLS = ("fla", "fused_prep")
+    IMPLS = ("fla", "fused_prep", "fused_strided")
 
     @classmethod
     def prepare(cls, impl):
-        if impl == "fused_prep":
+        if impl in _MODES:
             if FLAAdapter._patched:
-                raise Unsupported("fused_prep requires native FLA in this process")
+                raise Unsupported(f"{impl} requires native FLA in this process")
             _install_dispatch()
 
     def forward(self, x):
-        token = _fused_preparation.set(self.impl == "fused_prep")
+        token = _fused_preparation.set(_MODES.get(self.impl))
         try:
             return super().forward(x)
         finally:
             _fused_preparation.reset(token)
 
     def prefill(self, x, extra=0):
-        token = _fused_preparation.set(self.impl == "fused_prep")
+        token = _fused_preparation.set(_MODES.get(self.impl))
         try:
             return super().prefill(x, extra)
         finally:

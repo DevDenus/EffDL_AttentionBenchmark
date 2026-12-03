@@ -22,6 +22,7 @@ FA3, FA4 и FlashMLA не вошли в сравнение: они рассчи�
 | [results/layers/rtx4090_bf16/LAYERS.md](results/layers/rtx4090_bf16/LAYERS.md) | Бенч слоёв: все развёртки и режимы, лучшая реализация, точка перехода против full attention, графики по реализациям |
 | [results/synth/synth_v2/SYNTH.md](results/synth/synth_v2/SYNTH.md) | Синтетика по основному протоколу v2: подбор lr, итоговые таблицы, кривые сходимости |
 | [results/synth/diag_attn/SYNTH.md](results/synth/diag_attn/SYNTH.md) | Диагностика MLA и NSA: проверка, что именно ограничивало их качество — геометрия KV, ранг латента или seed |
+| [results/gdn_prep/rtx4090/v2/REPORT.md](results/gdn_prep/rtx4090/v2/REPORT.md) | Эксперимент с подготовкой Q/K/β в Gated DeltaNet: три реализации, CUDA Graph, память, тюнинг ядра ([код и описание](experiments/gdn_prep/README.md)) |
 
 ## Главные выводы
 

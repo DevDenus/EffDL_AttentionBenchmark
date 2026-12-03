@@ -18,4 +18,4 @@ sweeps:
 layers:
   - name: gated_deltanet
     arch: experiments.gdn_prep.adapter:GatedDeltaNetPrepAdapter
-    impls: [fla, fused_prep]
+    impls: [fla, fused_prep, fused_strided]
