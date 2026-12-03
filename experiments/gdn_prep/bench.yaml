@@ -1,0 +1,21 @@
+name: gdn_prep_ab
+seed: 0
+dtype: bfloat16
+vram_headroom_gb: 0.5
+modes: [forward, train, prefill]
+timing:
+  warmup: 15
+  warmup_seconds: 1.0
+  iters: 100
+  min_iters: 100
+  max_seconds_per_point: 12
+  decode_max_steps: 128
+  too_slow_seconds: 20
+base: {batch_size: 1, seq_len: 8192, heads: 16, head_dim: 64}
+sweeps:
+  seq_len: {axis: seq_len, values: [4096, 8192, 16384]}
+  batch_size: {axis: batch_size, values: [1, 4], fixed: {seq_len: 8192}}
+layers:
+  - name: gated_deltanet
+    arch: experiments.gdn_prep.adapter:GatedDeltaNetPrepAdapter
+    impls: [fla, fused_prep]

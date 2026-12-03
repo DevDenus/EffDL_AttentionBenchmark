@@ -1,0 +1,7 @@
+ptxas info    : 28 bytes gmem, 16 bytes cmem[4]
+ptxas info    : Compiling entry function 'fused_qk_beta_kernel' for 'sm_89'
+ptxas info    : Function properties for fused_qk_beta_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 64 registers, used 1 barriers, 440 bytes cmem[0]
+ptxas info    : Compile time = 19.716 ms
+
