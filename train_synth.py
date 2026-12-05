@@ -155,7 +155,7 @@ def match_params(torch, cfg, arch, impl, params, vocab, device):
     return best, target
 
 
-def run_one(cfg, spec, out_path):
+def run_one(cfg, spec, out_path, save_weights=False):
     import torch
     import torch.nn.functional as F
 
@@ -285,6 +285,10 @@ def run_one(cfg, spec, out_path):
            "gpu": torch.cuda.get_device_name(0), "torch": torch.__version__,
            "end_time": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")}
     Path(out_path).write_text(json.dumps(res, indent=1))
+    if save_weights:  # final weights, e.g. for experiments/gdn_prep/compare_quality.py
+        weights = Path(out_path).parent.parent / "weights"
+        weights.mkdir(exist_ok=True)
+        torch.save(model.state_dict(), weights / f"{spec['run']}.pt")
 
 
 # --------------------------------------------------------------------------- orchestrator
@@ -301,6 +305,7 @@ def main():
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--out-dir", default=None)
     ap.add_argument("--stage", default=None, help="protocol v2: sweep | final (default: both, sweep first)")
+    ap.add_argument("--save-weights", action="store_true", help="save final model weights to <out>/weights/<run>.pt")
     ap.add_argument("--worker", default=None, help=argparse.SUPPRESS)
     a = ap.parse_args()
     cfg = load(a.config, a.overrides)
@@ -308,7 +313,7 @@ def main():
     (out / "runs").mkdir(parents=True, exist_ok=True)
     runs = plan(cfg, out)
     if a.worker:
-        run_one(cfg, next(r for r in runs if r["run"] == a.worker), out / "runs" / f"{a.worker}.json")
+        run_one(cfg, next(r for r in runs if r["run"] == a.worker), out / "runs" / f"{a.worker}.json", a.save_weights)
         return
 
     def select(rs):
@@ -343,6 +348,8 @@ def main():
                 say(f"({i}/{len(rs)}) start {r['run']} lr={r.get('lr')}")
                 cmd = [sys.executable, str(Path(__file__).resolve()), "--config", a.config, "--worker", r["run"],
                        "--out-dir", str(out)] + sum((["--set", o] for o in a.overrides), [])
+                if a.save_weights:
+                    cmd.append("--save-weights")
                 t0 = time.time()
                 rc = subprocess.run(cmd, cwd=ROOT).returncode
                 say(f"{'done' if rc == 0 else f'FAIL (exit {rc})'} {r['run']} ({time.time() - t0:.0f} s)")

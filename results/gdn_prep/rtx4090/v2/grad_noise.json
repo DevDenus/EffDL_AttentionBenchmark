@@ -1,0 +1,137 @@
+{
+ "lengths": [
+  63,
+  64,
+  65,
+  127,
+  128,
+  129
+ ],
+ "params": {
+  "heads": 4,
+  "head_dim": 32,
+  "d_model": 128
+ },
+ "seeds": [
+  {
+   "seed": 0,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.02314741350710392,
+    "outlier_share": 0.16441306503594744
+   }
+  },
+  {
+   "seed": 1,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.019890692085027695,
+    "outlier_share": 0.16445438393521197
+   }
+  },
+  {
+   "seed": 2,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.017543720081448555,
+    "outlier_share": 0.15910702972206153
+   }
+  },
+  {
+   "seed": 3,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.02886347286403179,
+    "outlier_share": 0.16117813954769578
+   }
+  },
+  {
+   "seed": 4,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.036875683814287186,
+    "outlier_share": 0.16200796077459162
+   }
+  },
+  {
+   "seed": 5,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.03502868860960007,
+    "outlier_share": 0.18363496129796436
+   }
+  },
+  {
+   "seed": 6,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.029026689007878304,
+    "outlier_share": 0.15646950665234277
+   }
+  },
+  {
+   "seed": 7,
+   "fused_prep": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "fused_strided": {
+    "worst_rel_l2": 0.0,
+    "outlier_share": 0.0
+   },
+   "bf16_vs_fp32": {
+    "worst_rel_l2": 0.02375389263033867,
+    "outlier_share": 0.1707744539018814
+   }
+  }
+ ]
+}
